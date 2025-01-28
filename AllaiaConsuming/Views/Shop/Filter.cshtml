@@ -1,0 +1,223 @@
+﻿@model ShopVM
+@section CustomCss{
+	<link href="~/assets/css/listing.css" rel="stylesheet">
+}
+<main>
+	    <div class="top_banner">
+	        <div class="opacity-mask d-flex align-items-center" data-opacity-mask="rgba(0, 0, 0, 0.3)">
+	            <div class="container">
+	                <div class="breadcrumbs">
+	                    <ul>
+	                        <li><a href="#">Home</a></li>
+	                        <li><a href="#">Category</a></li>
+	                        <li>Page active</li>
+	                    </ul>
+	                </div>
+	                <h1>Shoes - Grid listing</h1>
+	            </div>
+	        </div>
+		<img src="~/assets/img/bg_cat_shoess.jpg" class="img-fluid" alt="">
+	    </div>
+	    <!-- /top_banner -->
+	    <div id="stick_here"></div>
+	    <div class="toolbox elemento_stick">
+	        <div class="container">
+	            <ul class="clearfix">
+	                <li>
+	                    <div class="sort_select">
+	                        <select name="sort" id="sort">
+	                            <option value="popularity" selected="selected">Sort by popularity</option>
+	                            <option value="rating">Sort by average rating</option>
+	                            <option value="date">Sort by newness</option>
+	                            <option value="price">Sort by price: low to high</option>
+	                            <option value="price-desc">Sort by price: high to</option>
+	                        </select>
+	                    </div>
+	                </li>
+	                <li>
+	                    <a href="#0"><i class="ti-view-grid"></i></a>
+	                    <a href="listing-row-1-sidebar-left.html"><i class="ti-view-list"></i></a>
+	                </li>
+	                <li>
+	                    <a href="#0" class="open_filters">
+	                        <i class="ti-filter"></i><span>Filters</span>
+	                    </a>
+	                </li>
+	            </ul>
+	        </div>
+	    </div>
+	    <!-- /toolbox -->
+	    <div class="container margin_30">
+	        <div class="row">
+	            <aside class="col-lg-3" id="sidebar_fixed">
+	                <div class="filter_col">
+	                    <div class="inner_bt"><a href="#" class="open_filters"><i class="ti-close"></i></a></div>
+	                    <div class="filter_type version_2">
+						<h4><a href="#category-filter" data-bs-toggle="collapse" class="opened">Categories</a></h4>
+	                        <div class="collapse show" id="category-filter">
+	                            <ul>
+
+
+	                            </ul>
+	                        </div>
+	                        <!-- /filter_type -->
+	                    </div>
+	                    <!-- /filter_type -->
+	                    <div class="filter_type version_2">
+						<h4><a href="#color-filter" data-bs-toggle="collapse" class="opened">Color</a></h4>
+						<div class="collapse show" id="color-filter">
+	                            <ul>
+	                                
+	                            </ul>
+	                        </div>
+	                    </div>
+	                    <!-- /filter_type -->
+	                    <div class="filter_type version_2">
+						<h4><a href="#brand-filter" data-bs-toggle="collapse" class="closed">Brands</a></h4>
+	                        <div class="collapse" id="brand-filter">
+	                            <ul>
+	                                
+	                            </ul>
+	                        </div>
+	                    </div>
+	                    <!-- /filter_type -->
+					<!-- /filter_type -->
+					<div class="filter_type version_2">
+						<h4><a href="#size-filter" data-bs-toggle="collapse" class="closed">Sizes</a></h4>
+						<div class="collapse" id="size-filter">
+							<ul>
+
+							</ul>
+						</div>
+					</div>
+					<!-- /filter_type -->
+	                <div class="filter_type version_2">
+						<h4><a href="#minPrice" data-bs-toggle="collapse" class="closed">Min Price</a></h4>
+	                    <div class="collapse" id="minPrice">
+	                        <ul>
+	                            <li>
+	                                <input type="number" class="form-control"><small>$</small>
+	                            </li>
+	                                
+	                        </ul>
+	                    </div>
+	                </div>
+	                <!-- /filter_type -->
+
+					<!-- /filter_type -->
+					<div class="filter_type version_2">
+						<h4><a href="#maxPrice" data-bs-toggle="collapse" class="closed">Max Price</a></h4>
+						<div class="collapse" id="maxPrice">
+							<ul>
+								<li>
+									<input type="number" class="form-control"><small>$</small>
+								</li>
+							</ul>
+						</div>
+					</div>
+					<!-- /filter_type -->
+	                <div class="buttons">
+						<a href="#0" class="btn_1" id="filterBtn">Filter</a>
+						<a href="#0" class="btn_1 gray" id="filterResetBtn">Reset</a>
+	                </div>
+	                </div>
+	            </aside>
+	            <!-- /col -->
+	            <div class="col-lg-9">
+				@foreach (var product in Model.Products)
+				{
+					<div class="row row_item product-item" data-id="@product.Id">
+						<div class="col-sm-4">
+							<figure>
+								@if (product.Discount != 0)
+								{
+									<span class="ribbon off">-@product.Discount%</span>
+								}
+								<a asp-controller="Product" asp-route-id="@product.Id">
+									@foreach (var image in product.Images.Take(1))
+									{
+										<img class="img-fluid lazy" src="@AdminUrl.MainUrl/images/@image" alt="@product.Name">
+									}
+								</a>
+								@if (product.DiscountExpireDate != null)
+								{
+									DateTime today = DateTime.Now;
+									string productExpireDate = product.DiscountExpireDate;
+									string format = "yyyy/MM/dd HH:mm";
+
+									DateTime parsedDate = DateTime.ParseExact(productExpireDate, format, System.Globalization.CultureInfo.InvariantCulture);
+									if (today < parsedDate)
+									{
+										<div data-countdown="@product.DiscountExpireDate" class="countdown"></div>
+									}
+								}
+							</figure>
+						</div>
+						<div class="col-sm-8">
+							<div class="rating">
+								<i class="icon-star voted"></i>
+								<i class="icon-star voted"></i>
+								<i class="icon-star voted"></i>
+								<i class="icon-star voted"></i>
+								<i class="icon-star"></i>
+							</div>
+							<a asp-controller="Product"  asp-route-id="@product.Id">
+								<h3>@product.Name</h3>
+							</a>
+							<p>
+								@Html.Raw(string.Join(" ", product.Description.Split(' ').Take(20)) + (product.Description.Split(' ').Length > 20 ? "..." : ""))
+							</p>
+							<div class="price_box">
+								@if (product.Discount != 0)
+								{
+									<span class="new_price">$@(product.Price - (product.Price * product.Discount / 100))</span>
+									<span class="old_price">$@product.Price</span>
+								}
+								else
+								{
+									<span class="new_price">$@product.Price</span>
+								}
+							</div>
+							<ul>
+								<li><a href="#0" class="btn_1 addToCartBtn" data-id="@product.Id">Add to cart</a></li>
+								<li><a href="#0" class="btn_1 gray tooltip-1" data-bs-toggle="tooltip" data-bs-placement="top" title="Add to favorites"><i class="ti-heart"></i><span>Add to favorites</span></a></li>
+								<li><a href="#0" class="btn_1 gray tooltip-1" data-bs-toggle="tooltip" data-bs-placement="top" title="Add to compare"><i class="ti-control-shuffle"></i><span>Add to compare</span></a></li>
+							</ul>
+						</div>
+					</div>
+					<!-- /row_item -->
+				}
+
+	                
+	                
+	                <div class="pagination__wrapper">
+	                    <ul class="pagination">
+	                        <li><a href="#0" class="prev" title="previous page">&#10094;</a></li>
+							@for (int i = 1; i <= Math.Ceiling((double)Model.Products.Count() / 6); i++)
+							{
+								<li>
+									<a href="#@(i)" class="@((i == 1) ? "active" : "") pagination-number">@i</a>
+								</li>
+							}
+	                        <li><a href="#0" class="next" title="next page">&#10095;</a></li>
+	                    </ul>
+	                </div>
+	            </div>
+	            <!-- /col -->
+	        </div>
+	        <!-- /row -->
+	    </div>
+	    <!-- /container -->
+	</main>
+	<!-- /main -->
+
+@section CustomJs{
+	<script src="~/assets/js/sticky_sidebar.min.js"></script>
+	<script src="~/assets/js/specific_listing.js"></script>
+	<script src="~/assets/js/shop-pagination.js"></script>
+	<script src="~/assets/js/shop-filter.js"></script>
+	<script src="~/assets/js/add-to-cart.js"></script>
+	<script src="~/assets/js/selected-filters.js"></script>
+	
+	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+}

@@ -1,0 +1,16 @@
+﻿@model IEnumerable<CategoryVM>
+@foreach (var category in Model)
+{
+	<li>
+		<span>
+			<a href="/shop/filter?category=@Uri.EscapeDataString(category.Name)">@category.Name</a>
+		</span>
+		<ul>
+			@foreach (var subCategory in category.SubCategories)
+			{
+				<li><a href="/shop/filter?category=@Uri.EscapeDataString(category.Name)&subcategory=@Uri.EscapeDataString(subCategory)">@subCategory</a></li>
+			}
+		</ul>
+	</li>
+}
+

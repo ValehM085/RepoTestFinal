@@ -1,0 +1,95 @@
+﻿@model IEnumerable<OrdersVM>
+
+<main class="bg_gray">
+	<div class="container margin_30">
+		<div class="page_header">
+			<div class="breadcrumbs">
+				<ul>
+					<li><a href="#">Account</a></li>
+					<li><a href="#">Orders</a></li>
+				</ul>
+			</div>
+			<h1>My Orders page</h1>
+		</div>
+		<!-- /page_header -->
+		<table class="table table-striped product-list mb-5">
+			<thead>
+				<tr>
+					
+					<th>
+						Order No
+					</th>
+					<th>
+						Total
+					</th>
+					
+					<th>
+						Status
+					</th>
+					<th>
+						Date
+					</th>
+					<th>
+						Option
+					</th>
+				</tr>
+			</thead>
+			<tbody>
+				@foreach (var order in Model)
+				{
+					<tr>
+						<td>
+							<strong>@order.OrderNo</strong>
+						</td>
+						<td>
+							<strong>$@order.InvoiceTotal</strong>
+						</td>
+						
+						<td>
+							@if (order.Status == "Created")
+							{
+								<span class="badge rounded-pill bg-primary">@order.Status</span>
+							}
+							else if (order.Status == "Preparing")
+							{
+								<span class="badge rounded-pill bg-info">@order.Status</span>
+							}
+							else if (order.Status == "Shipped")
+							{
+								<span class="badge rounded-pill bg-warning text-dark">@order.Status</span>
+							}
+							else if (order.Status == "In Transit")
+							{
+								<span class="badge rounded-pill bg-light text-dark">@order.Status</span>
+							}
+							else if (order.Status == "Out of Delivery")
+							{
+								<span class="badge rounded-pill bg-secondary">@order.Status</span>
+							}
+							else if (order.Status == "Delivered")
+							{
+								<span class="badge rounded-pill bg-success">@order.Status</span>
+							}
+							else if (order.Status == "Canceled")
+							{
+								<span class="badge rounded-pill bg-danger">@order.Status</span>
+							}
+
+
+						</td>
+						<td>
+							<strong>@order.CreatedDate</strong>
+						</td>
+						<td>
+							<a asp-controller="Account" asp-action="Order" asp-route-id="@order.Id" class="badge rounded-pill bg-primary">View Details</a>
+						</td>
+					</tr>
+				}
+				
+				
+				
+			</tbody>
+		</table>
+	</div>
+	<!-- /container -->
+</main>

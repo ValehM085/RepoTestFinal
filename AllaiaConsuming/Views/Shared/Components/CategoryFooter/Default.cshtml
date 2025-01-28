@@ -1,0 +1,6 @@
+﻿@model IEnumerable<CategoryVM>
+
+@foreach (var category in Model)
+{
+    <li><a href="/shop/filter?category=@Uri.EscapeDataString(category.Name)">@category.Name</a></li>
+}

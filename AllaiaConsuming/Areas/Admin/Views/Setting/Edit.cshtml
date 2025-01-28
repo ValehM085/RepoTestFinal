@@ -1,0 +1,76 @@
+﻿@model SettingVM
+@section CustomJs{
+    <script src="assets/js/pages/form-validation.js"></script>
+}
+<!-- Start Page Content here -->
+<div class="px-3">
+
+    <!-- Start Content-->
+    <div class="container-fluid">
+
+        <!-- start page title -->
+        <div class="py-3 py-lg-4">
+            <div class="row">
+                <div class="col-lg-6">
+                    <h4 class="page-title mb-0">@Model.Key Edit</h4>
+                </div>
+                <div class="col-lg-6">
+                    <div class="d-none d-lg-block">
+                        <ol class="breadcrumb m-0 float-end">
+                            <li class="breadcrumb-item"><a href="javascript: void(0);">@Model.Key</a></li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- end page title -->
+
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h4 class="header-title text-center">@Model.Key</h4>
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-body">
+    
+                                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="card">
+                                    <div class="card-body">
+
+                                       <form class="needs-validation" novalidate asp-action="Edit" method="post" asp-route-id="@Model.Id">
+                                            <div class="mb-2 row">
+                                                <label class="col-md-2 col-form-label" for="example-color">Key</label>
+                                                <input asp-for="@Model.Key" readonly class="form-control form-control-color w-100" type="text" name="key" value="@Model.Key">
+                                                <label class="col-md-2 col-form-label" for="example-color">Value</label>
+                                                <input asp-for="@Model.Value" class="form-control form-control-color w-100" type="text" name="value" id="example-color" value="@Model.Value" required>
+                                            </div>
+                                            
+                                            <button class="btn btn-primary" type="submit">Edit</button>
+                                            <a class="btn btn-warning" asp-action="Index">Back</a>
+                                        </form>
+
+                                    </div> <!-- end card-body-->
+                                </div> <!-- end card-->
+                            </div> <!-- end col-->
+
+
+                            
+                                        <!-- end row -->
+                                    </div>
+                                </div> <!-- end card -->
+                            </div><!-- end col -->
+                        </div>
+
+
+                    </div>
+                </div> <!-- end card -->
+            </div><!-- end col -->
+        </div>
+        <!-- end row -->
+
+
+
+

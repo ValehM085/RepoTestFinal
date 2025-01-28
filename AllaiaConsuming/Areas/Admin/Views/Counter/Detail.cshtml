@@ -1,0 +1,67 @@
+﻿@model CounterVM
+
+
+<div class="px-3">
+
+    <!-- Start Content-->
+    <div class="container-fluid">
+
+        <!-- start page title -->
+        <div class="py-3 py-lg-4">
+            <div class="row">
+                <div class="col-lg-6">
+                    <h4 class="page-title mb-0">Counter</h4>
+                </div>
+                <div class="col-lg-6">
+                    <div class="d-none d-lg-block">
+                        <ol class="breadcrumb m-0 float-end">
+                            <li class="breadcrumb-item"><a href="javascript: void(0);">Counter Operations</a></li>
+                            <li class="breadcrumb-item active">@Model.Name</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- end page title -->
+
+
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+
+
+                        <table id="state-saving-datatable" class="table activate-select dt-responsive nowrap w-100">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Add Start</th>
+                                    <th>Add End</th>
+                                    <th>Counter Value</th>
+                                    <th>Step</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td>@Model.Name</td>
+                                    <td>@Model.AddStart</td>
+                                    <td>@Model.AddEnd</td>
+                                    <td>@Model.CounterValue</td>
+                                    <td>@Model.Step</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <a class="btn btn-warning" asp-action="Index">Back</a>
+
+
+                    </div> <!-- end card body-->
+                </div> <!-- end card -->
+            </div><!-- end col-->
+        </div>
+        <!-- end row-->
+
+    </div> <!-- container -->
+
+</div>
+

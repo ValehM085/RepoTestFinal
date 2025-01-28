@@ -1,0 +1,79 @@
+﻿@model ColorVM
+@section CustomJs {
+    <script src="assets/js/pages/form-validation.js"></script>
+}
+<!-- Start Page Content here -->
+<div class="px-3">
+
+    <!-- Start Content-->
+    <div class="container-fluid">
+
+        <!-- start page title -->
+        <div class="py-3 py-lg-4">
+            <div class="row">
+                <div class="col-lg-6">
+                    <h4 class="page-title mb-0">Color Create</h4>
+                </div>
+                <div class="col-lg-6">
+                    <div class="d-none d-lg-block">
+                        <ol class="breadcrumb m-0 float-end">
+                            <li class="breadcrumb-item"><a href="javascript: void(0);">Color</a></li>
+                            <li class="breadcrumb-item active">Create</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- end page title -->
+
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        @* <h4 class="header-title text-center"></h4> *@
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-body">
+
+                                        <div class="row">
+                                            <div class="col-lg-12">
+                                                <div class="card">
+                                                    <div class="card-body">
+
+                                                        <form class="needs-validation" novalidate asp-action="Create" method="post">
+                                                            <div class="mb-3">
+                                                                <label for="validationCustom01" class="form-label">Color Name</label>
+                                                                <input type="text" asp-for="Name" class="form-control" id="validationCustom01" placeholder="@Model.Name" value="@Model.Name" required>
+                                                                <div class="valid-feedback">
+                                                                    Looks good!
+                                                                </div>
+                                                            </div>
+                                                            <div class="mb-3">
+                                                                <label class="col-md-2 col-form-label" for="example-color">Color Code</label>
+                                                                <input asp-for="Code" class="form-control form-control-color w-100" type="color" id="example-color" value="#ffffff">
+                                                            </div>
+
+                                                            <button class="btn btn-success" type="submit">Create</button>
+                                                            <a class="btn btn-warning" asp-action="Index">Back</a>
+                                                        </form>
+
+                                                    </div> <!-- end card-body-->
+                                                </div> <!-- end card-->
+                                            </div> <!-- end col-->
+                                            <!-- end row -->
+                                        </div>
+                                    </div> <!-- end card -->
+                                </div><!-- end col -->
+                            </div>
+
+
+                        </div>
+                    </div> <!-- end card -->
+                </div><!-- end col -->
+            </div>
+            <!-- end row -->
+
+
+
+

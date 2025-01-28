@@ -1,0 +1,78 @@
+﻿@model ColorVM
+
+@section CustomCss {
+    <link href="~/admin/assets/libs/datatables.net-bs5/css/dataTables.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/admin/assets/libs/datatables.net-responsive-bs5/css/responsive.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/admin/assets/libs/datatables.net-buttons-bs5/css/buttons.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/admin/assets/libs/datatables.net-select-bs5/css//select.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+}
+@section CustomJs {
+    <!-- third party js -->
+    <script src="~/admin/assets/libs/datatables.net/js/jquery.dataTables.min.js"></script>
+    <script src="~/admin/assets/libs/datatables.net-bs5/js/dataTables.bootstrap5.min.js"></script>
+    <script src="~/admin/assets/libs/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
+    <script src="~/admin/assets/libs/datatables.net-responsive-bs5/js/responsive.bootstrap5.min.js"></script>
+    <script src="~/admin/assets/libs/datatables.net-buttons/js/dataTables.buttons.min.js"></script>
+    <script src="~/admin/assets/libs/datatables.net-buttons-bs5/js/buttons.bootstrap5.min.js"></script>
+    <script src="~/admin/assets/libs/datatables.net-buttons/js/buttons.html5.min.js"></script>
+    <script src="~/admin/assets/libs/datatables.net-buttons/js/buttons.flash.min.js"></script>
+    <script src="~/admin/assets/libs/datatables.net-buttons/js/buttons.print.min.js"></script>
+    <script src="~/admin/assets/libs/datatables.net-keytable/js/dataTables.keyTable.min.js"></script>
+    <script src="~/admin/assets/libs/datatables.net-select/js/dataTables.select.min.js"></script>
+    <script src="~/admin/assets/libs/pdfmake/build/pdfmake.min.js"></script>
+    <script src="~/admin/assets/libs/pdfmake/build/vfs_fonts.js"></script>
+    @* <script src="~/admin/assets/js/color/color-detail.js"></script> *@
+    <!-- third party js ends -->
+    <!-- Datatables js -->
+    <script src="assets/js/pages/datatables.js"></script>
+}
+<!-- Start Page Content here -->
+                <div class="px-3">
+
+                    <!-- Start Content-->
+                    <div class="container-fluid">
+                        
+                        <!-- start page title -->
+                        <div class="py-3 py-lg-4">
+                            <div class="row">
+                                <div class="col-lg-6">
+                                    <h4 class="page-title mb-0">Color Detail</h4>
+                                </div>
+                                <div class="col-lg-6">
+                                   <div class="d-none d-lg-block">
+                                    <ol class="breadcrumb m-0 float-end">
+                                        <li class="breadcrumb-item"><a href="javascript: void(0);">Color</a></li>
+                                        <li class="breadcrumb-item active">@Model.Name</li>
+                                    </ol>
+                                   </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- end page title -->
+
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h4 class="header-title text-center">@Model.Name</h4>
+                        <h4 class="header-title text-center"><button style="width: 30px; height: 30px; border-radius: 50%; border: none; background-color: @Model.Code; cursor: pointer;"></button></h4>
+                                    </div>
+                                </div> <!-- end card -->
+                            </div><!-- end col -->
+                        </div>
+                        <!-- end row -->
+
+
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <a class="header-title btn btn-warning text-center" asp-action="Index">Back</a>
+
+
+
+                                    </div>
+                                </div> <!-- end card -->
+                            </div><!-- end col -->
+                        </div>
+                       

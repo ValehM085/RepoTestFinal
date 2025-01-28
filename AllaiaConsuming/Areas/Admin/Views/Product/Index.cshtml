@@ -1,0 +1,387 @@
+﻿@model IEnumerable<ProductVM>
+
+@section CustomCss {
+    <link href="~/admin/assets/libs/datatables.net-bs5/css/dataTables.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/admin/assets/libs/datatables.net-responsive-bs5/css/responsive.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/admin/assets/libs/datatables.net-buttons-bs5/css/buttons.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/admin/assets/libs/datatables.net-select-bs5/css//select.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/admin/assets/libs/mohithg-switchery/switchery.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/admin/assets/libs/multiselect/css/multi-select.css" rel="stylesheet" type="text/css" />
+    <link href="~/admin/assets/libs/select2/css/select2.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/admin/assets/libs/selectize/css/selectize.bootstrap3.css" rel="stylesheet" type="text/css" />
+    <link href="~/admin/assets/js/bootstrap-touchspin/jquery.bootstrap-touchspin.min.css" rel="stylesheet" type="text/css" />
+    
+    
+}
+@section CustomJs {
+    <!-- third party js -->
+    <script src="~/admin/assets/libs/datatables.net/js/jquery.dataTables.min.js"></script>
+    <script src="~/admin/assets/libs/datatables.net-bs5/js/dataTables.bootstrap5.min.js"></script>
+    <script src="~/admin/assets/libs/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
+    <script src="~/admin/assets/libs/datatables.net-responsive-bs5/js/responsive.bootstrap5.min.js"></script>
+    <script src="~/admin/assets/libs/datatables.net-buttons/js/dataTables.buttons.min.js"></script>
+    <script src="~/admin/assets/libs/datatables.net-buttons-bs5/js/buttons.bootstrap5.min.js"></script>
+    <script src="~/admin/assets/libs/datatables.net-buttons/js/buttons.html5.min.js"></script>
+    <script src="~/admin/assets/libs/datatables.net-buttons/js/buttons.flash.min.js"></script>
+    <script src="~/admin/assets/libs/datatables.net-buttons/js/buttons.print.min.js"></script>
+    <script src="~/admin/assets/libs/datatables.net-keytable/js/dataTables.keyTable.min.js"></script>
+    <script src="~/admin/assets/libs/datatables.net-select/js/dataTables.select.min.js"></script>
+    <script src="~/admin/assets/libs/pdfmake/build/pdfmake.min.js"></script>
+    <script src="~/admin/assets/libs/pdfmake/build/vfs_fonts.js"></script>
+    <script src="~/admin/assets/js/product/product-index.js"></script>
+    <!-- third party js ends -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
+    <!-- Datatables js -->
+    <script src="~/admin/assets/js/pages/datatables.js"></script>
+    <script src="~/admin/assets/libs/selectize/js/standalone/selectize.min.js"></script>
+    <script src="~/admin/assets/libs/mohithg-switchery/switchery.min.js"></script>
+    <script src="~/admin/assets/libs/multiselect/js/jquery.multi-select.js"></script>
+    <script src="~/admin/assets/libs/select2/js/select2.min.js"></script>
+    <script src="~/admin/assets/libs/bootstrap-touchspin/jquery.bootstrap-touchspin.min.js"></script>
+    <script src="~/admin/assets/libs/bootstrap-maxlength/bootstrap-maxlength.min.js"></script>
+    <script src="~/admin/assets/js/pages/form-advanced.js"></script>
+    <script src="~/admin/assets/js/bootstrap-touchspin/jquery.bootstrap-touchspin.min.js"></script>
+    <script>
+        $("input[name='min-price']").TouchSpin({
+            min: 0,
+            max: 10000,
+            step: 0.1,
+            decimals: 0,
+            boostat: 5,
+            maxboostedstep: 10
+        });
+        $("input[name='max-price']").TouchSpin({
+            min: 0,
+            max: 10000,
+            step: 0.1,
+            decimals: 0,
+            boostat: 5,
+            maxboostedstep: 10
+        });
+        $("input[name='min-discount']").TouchSpin({
+            min: 0,
+            max: 100,
+            step: 0.1,
+            decimals: 2,
+            boostat: 5,
+            maxboostedstep: 10
+        });
+        $("input[name='max-discount']").TouchSpin({
+            min: 0,
+            max: 100,
+            step: 0.1,
+            decimals: 2,
+            boostat: 5,
+            maxboostedstep: 10
+        });
+        const downButtons = document.querySelectorAll(".bootstrap-touchspin-down");
+        downButtons.forEach(downButton => {
+            downButton.addEventListener('click', function () {
+                const input = downButton.parentElement.nextElementSibling.nextElementSibling;
+
+                let value = parseFloat(input.value) || 0;
+
+                if (input.name === "min-discount" || input.name === "max-discount") {
+                    if (value > 0) {
+                        value -= 0.10;
+                        value = parseFloat(value.toFixed(2));
+                        input.value = value.toFixed(2);
+                    }
+                } else {
+                    if (value > 0) {
+                        value -= 1;
+                        input.value = value;
+                    }
+                }
+            });
+        });
+
+        const upButtons = document.querySelectorAll(".bootstrap-touchspin-up");
+        upButtons.forEach(upButton => {
+            upButton.addEventListener('click', function () {
+                const input = upButton.parentElement.previousElementSibling;
+
+                let value = parseFloat(input.value) || 0;
+                const max = parseFloat(input.getAttribute('max')) || Infinity;
+
+                if (input.name === "min-discount" || input.name === "max-discount") {
+                    if (value < max) {
+                        value += 0.10;
+                        value = parseFloat(value.toFixed(2));
+                        input.value = value.toFixed(2);
+                    }
+                } else {
+                    if (value < max) {
+                        value += 1;
+                        input.value = value;
+                    }
+                }
+            });
+        });
+
+
+
+    </script>
+
+    
+}   
+
+<div class="px-3">
+
+    <!-- Start Content-->
+    <div class="container-fluid">
+
+        <!-- start page title -->
+        <div class="py-3 py-lg-4">
+            <div class="row">
+                <div class="col-lg-6">
+                    <h4 class="page-title mb-0">Products List</h4>
+                </div>
+                <div class="col-lg-6">
+                    <div class="d-none d-lg-block">
+                        <ol class="breadcrumb m-0 float-end">
+                            <li class="breadcrumb-item"><a href="javascript: void(0);">Product Operations</a></li>
+                            <li class="breadcrumb-item active">Products</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- end page title -->
+
+
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row">
+
+                            <div class="col-4">
+                                <h5 class="mb-3 font-size-14 mt-3 mt-md-0 fw-medium">Category and SubCategory</h5>
+                                @* <p class="text-muted font-size-13">
+                                    Use a <code>&lt;select multiple /&gt;</code> as your input element for a tags input, to gain true multivalue support.
+                                </p> *@
+                            
+                                <select multiple="multiple" class="multi-select" id="my_multi_select2" name="my_multi_select2[]" data-plugin="multiselect" data-selectable-optgroup="true">
+
+                                    @if (Model.FirstOrDefault().Categories != null)
+                                    {
+                                        @foreach (var category in Model.FirstOrDefault().Categories)
+                                        {
+                                            <optgroup label="@category.Name">
+                                                @foreach (var subCategory in category.SubCategories)
+                                                {
+                                                    <option>@subCategory</option>
+                                                }
+                                            </optgroup>
+                                        }
+                                    }
+                                    
+                                </select>
+
+                            
+                            </div>
+
+                            <div class="col-2">
+
+                                <h5 class="font-size-14 mb-2">Brand Filter</h5>
+                                @if (Model.FirstOrDefault().Brands != null)
+                                {
+                                    @foreach (var brand in Model.FirstOrDefault().Brands)
+                                    {
+                                        <div class="form-check">
+                                            <input class="form-check-input product-brand-checkbox" type="checkbox" value="" id="flexCheckDefault">
+                                            <label class="form-check-label" for="flexCheckDefault">
+                                                @brand.Name
+                                            </label>
+                                        </div>
+                                    }
+                                }
+                                
+
+                                <h5 class="font-size-14 mb-2 mt-2">Size Filter</h5>
+                                @if (Model != null)
+                                {
+                                    @foreach (var size in Model.FirstOrDefault().SizesList)
+                                    {
+                                        <div class="form-check">
+                                            <input class="form-check-input product-size-checkbox" type="checkbox" value="" id="flexCheckDefault">
+                                            <label class="form-check-label" for="flexCheckDefault">
+                                                @size.Value
+                                            </label>
+                                        </div>
+                                    }
+                                }
+                            </div>
+
+                            <div class="col-4">
+                                <div class="row">
+                                    <div class="col-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">Min Price</label>
+                                            <input class="product-min-price" value="0" name="min-price" data-bts-prefix="$" type="text" min="0">
+                                        </div>
+                                    </div>
+
+                                    <div class="col-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">Max Price</label>
+                                            <input class="product-max-price" value="0" name ="max-price" type="text" data-bts-prefix="$" min="0">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">Min Discount</label>
+                                            <input class="product-min-discount" value="0" name="min-discount" type="text" data-bts-prefix="%" min="0">
+                                        </div>
+                                    </div>
+
+                                    <div class="col-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">Max Discount</label>
+                                            <input class="product-max-discount" value="0" name="max-discount" type="text" data-bts-prefix="%" min="0">
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <h5 class="font-size-14 mb-2 mt-2">Color Filter</h5>
+                                        @if (Model != null)
+                                        {
+                                            @foreach (var color in Model.FirstOrDefault().ColorsList)
+                                            {
+                                                <div class="form-check d-flex align-items-">
+                                                    <div>
+                                                        <input class="form-check-input product-color-checkbox" data-name="@color.Name" type="checkbox" value="" id="flexCheckDefault">
+                                                    </div>
+                                                    <div>
+                                                    <button style="width: 30px; height: 30px; border-radius: 50%; border: none; background-color: @color.Code; cursor: pointer;"></button>
+                                                    </div>
+                                                </div>
+                                            }
+                                        }
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-2 tag-filter">
+                                <div class="mb-3 mb-lg-0">
+                                    <label class="form-label">Tag Filter</label>
+                                    <input type="text" class="selectize-close-btn" value="
+                                    @if(Model != null){
+                                     @string.Join(",",Model.FirstOrDefault().TagsList.Select(c=>c.Name))
+                                    }
+                                    ">
+                                </div>
+                            </div>
+
+                            <div class="col-12 mt-2 justify-content-center d-flex">
+                                <button class="btn btn-primary product-filter-submit">
+                                    Filter
+                                </button>
+                            </div>
+
+
+                        </div>
+                    </div> <!-- end card body-->
+                </div> <!-- end card -->
+            </div><!-- end col-->
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        
+
+                        <table id="state-saving-datatable" class="table activate-select dt-responsive products-table nowrap w-100">
+                            <thead>
+                                <tr>
+                                    <th>Image</th>
+                                    <th>SKU</th>
+                                    <th>Name</th>
+                                    <th>Category Name</th>
+                                    <th>SubCategory Name</th>
+                                    <th>Brand Name</th>
+                                    <th>Description</th>
+                                    <th>Price</th>
+                                    <th>Discount</th>
+                                    <th>Sizes</th>
+                                    @* <th>Tags</th> *@
+                                    <th>Options</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                @foreach (var product in Model)
+                                {
+                                    <tr>
+                                        <td>
+                                            <img width="100" height="100" src="@AdminUrl.MainUrl/images/@product.Images.FirstOrDefault()" />
+                                        </td>
+                                        <td class="product-sku placeholder-glow">
+                                            <span class="product-property">@product.SKU</span>
+                                        </td>
+                                        <td class="placeholder-glow">
+                                            <span class="product-property">@product.Name</span>
+                                        </td>
+                                        <td class="placeholder-glow">
+                                            <span class="product-property">@product.CategoryName</span>
+                                        </td>
+                                        <td class="placeholder-glow">
+                                            <span class="product-property">@product.SubCategoryName</span>
+                                        </td>
+                                        <td class="placeholder-glow">
+                                            <span class="product-property">@product.BrandName</span>
+                                        </td>
+                                        <td class="placeholder-glow">
+                                            <span class="product-property">
+                                                @if(product.Description.Length > 10)
+                                                {
+                                                    @product.Description.Substring(0, 10);    
+                                                }
+                                                else
+                                                {
+                                                    @product.Description
+                                                }
+                                            </span>
+                                        </td>
+                                        <td class="placeholder-glow">
+                                            <span class="product-property">@product.Price</span>
+                                        </td>
+                                        <td class="placeholder-glow">
+                                            <span class="product-property">@product.Discount</span>
+                                        </td>
+                                        <td class="placeholder-glow">
+                                            @foreach (var size in product.Sizes)
+                                            {
+                                                <span class="product-property">@size.Value</span>
+
+                                            }
+                                        </td>
+                                        @* <td class="placeholder-glow">
+                                            @foreach (var tag in product.Tags)
+                                            {
+                                                <span class="product-property">@tag.Name</span>
+
+                                            }
+                                        </td> *@
+                                        <td>
+                                            <a asp-action="Detail" asp-route-id="@product.Id" style="color:white"><i data-lucide="info "></i></a>
+                                            <a asp-action="Edit" asp-route-id="@product.Id" style="color:white"><i data-lucide="edit "></i></a>
+                                            <a asp-action="Delete" asp-route-id="@product.Id" class="productDelete" style="color:white;cursor:pointer"><i data-lucide="trash "></i></a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+
+                    </div> <!-- end card body-->
+                </div> <!-- end card -->
+            </div><!-- end col-->
+        </div>
+        <!-- end row-->
+
+    </div> <!-- container -->
+
+</div>
+

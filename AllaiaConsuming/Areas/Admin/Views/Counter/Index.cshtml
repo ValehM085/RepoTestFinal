@@ -1,0 +1,99 @@
+﻿@model IEnumerable<CounterVM>
+
+@section CustomCss {
+    <link href="~/admin/assets/libs/datatables.net-bs5/css/dataTables.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/admin/assets/libs/datatables.net-responsive-bs5/css/responsive.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/admin/assets/libs/datatables.net-buttons-bs5/css/buttons.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/admin/assets/libs/datatables.net-select-bs5/css//select.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+}
+@section CustomJs {
+    <!-- third party js -->
+    <script src="~/admin/assets/libs/datatables.net/js/jquery.dataTables.min.js"></script>
+    <script src="~/admin/assets/libs/datatables.net-bs5/js/dataTables.bootstrap5.min.js"></script>
+    <script src="~/admin/assets/libs/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
+    <script src="~/admin/assets/libs/datatables.net-responsive-bs5/js/responsive.bootstrap5.min.js"></script>
+    <script src="~/admin/assets/libs/datatables.net-buttons/js/dataTables.buttons.min.js"></script>
+    <script src="~/admin/assets/libs/datatables.net-buttons-bs5/js/buttons.bootstrap5.min.js"></script>
+    <script src="~/admin/assets/libs/datatables.net-buttons/js/buttons.html5.min.js"></script>
+    <script src="~/admin/assets/libs/datatables.net-buttons/js/buttons.flash.min.js"></script>
+    <script src="~/admin/assets/libs/datatables.net-buttons/js/buttons.print.min.js"></script>
+    <script src="~/admin/assets/libs/datatables.net-keytable/js/dataTables.keyTable.min.js"></script>
+    <script src="~/admin/assets/libs/datatables.net-select/js/dataTables.select.min.js"></script>
+    <script src="~/admin/assets/libs/pdfmake/build/pdfmake.min.js"></script>
+    <script src="~/admin/assets/libs/pdfmake/build/vfs_fonts.js"></script>
+    <script src="~/admin/assets/js/counter/counter-index.js"></script>
+    <!-- third party js ends -->
+    <!-- Datatables js -->
+    <script src="assets/js/pages/datatables.js"></script>
+}
+
+<div class="px-3">
+
+    <!-- Start Content-->
+    <div class="container-fluid">
+
+        <!-- start page title -->
+        <div class="py-3 py-lg-4">
+            <div class="row">
+                <div class="col-lg-6">
+                    <h4 class="page-title mb-0">Counters List</h4>
+                </div>
+                <div class="col-lg-6">
+                    <div class="d-none d-lg-block">
+                        <ol class="breadcrumb m-0 float-end">
+                            <li class="breadcrumb-item"><a href="javascript: void(0);">Counter Operations</a></li>
+                            <li class="breadcrumb-item active">Counters</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- end page title -->
+
+
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+
+
+                        <table id="state-saving-datatable" class="table activate-select dt-responsive nowrap w-100">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Add Start</th>
+                                    <th>Add End</th>
+                                    <th>Counter Value</th>
+                                    <th>Step</th>
+                                    <th>Operations</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                @foreach (var counter in Model)
+                                {
+                                    <tr>
+                                        <td>@counter.Name</td>
+                                        <td>@counter.AddStart</td>
+                                        <td>@counter.AddEnd</td>
+                                        <td>@counter.CounterValue</td>
+                                        <td>@counter.Step</td>
+                                        <td>
+                                            <a asp-action="Detail" asp-route-id="@counter.Id" style="color:white"><i data-lucide="info "></i></a>
+                                            <a asp-action="Edit" asp-route-id="@counter.Id" style="color:white"><i data-lucide="edit "></i></a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+
+                    </div> <!-- end card body-->
+                </div> <!-- end card -->
+            </div><!-- end col-->
+        </div>
+        <!-- end row-->
+
+    </div> <!-- container -->
+
+</div>
+

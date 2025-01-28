@@ -1,0 +1,54 @@
+﻿@section CustomJs {
+    <script src="~/admin/assets/js/color/upload-color-excel.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+}
+<!-- Start Page Content here -->
+<div class="px-3">
+
+    <!-- Start Content-->
+    <div class="container-fluid">
+
+        <!-- start page title -->
+        <div class="py-3 py-lg-4">
+            <div class="row">
+                <div class="col-lg-6">
+                    <h4 class="page-title mb-0">Colors Transfer From Excel</h4>
+                </div>
+                <div class="col-lg-6">
+                    <div class="d-none d-lg-block">
+                        <ol class="breadcrumb m-0 float-end">
+                            <li class="breadcrumb-item"><a href="javascript: void(0);">Excel Transfer</a></li>
+                            <li class="breadcrumb-item active">Color</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- end page title -->
+
+        <div class="card">
+            <div class="card-body">
+                <form id="excelUploadForm">
+                    <div class="alert alert-warning" role="alert">
+                        Excel Transfer Information
+                    </div>
+                    <div class="alert alert-primary" role="alert">
+                        A - Color Name
+                    </div>
+                    <div class="alert alert-primary" role="alert">
+                        B - Color Code
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="excelFile" class="form-label">Select Excel File</label>
+                        <input type="file" id="excelFile" name="file" class="form-control" required>
+                    </div>
+                    <button type="button" id="uploadBtn" class="btn btn-success">Upload Excel File</button>
+                </form>
+                <div id="uploadStatus"></div>
+
+            </div> <!-- end card-body-->
+        </div> <!-- end card-->
+
+    </div> <!-- end container-fluid -->
+</div>

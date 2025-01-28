@@ -1,0 +1,43 @@
+﻿@using AllaiaConsuming.Helpers
+@model Token
+    
+
+<main class="bg_gray">
+    <div class="container margin_30">
+        <div class="page_header">
+            <div class="breadcrumbs">
+                <ul>
+                    <li><a asp-controller="Account" asp-action="Index">Account</a></li>
+                    <li><a asp-controller="Account" asp-action="Profile">Profile</a></li>
+                </ul>
+            </div>
+            <h1>My Profile page</h1>
+        </div>
+        <!-- /page_header -->
+
+        <div class="row">
+            <div class="col-lg-6 ">
+                <div class="box_profile_details">
+                    <h3>User Details</h3>
+                    <div class="data_profile">
+
+                        <p>Email: @Model.username</p><p>
+                        <p>Full Name: @Model.fullName</p><p>
+                        <p>Phone Number: @Model.phoneNumber</p><p>
+                        <p>Email: @Model.NameIdentifier</p><p>
+                        </p><p>Postal Code: @Model.PostalCode</p><p>
+                    </div>
+                    <p><a href="#0">Edit/Change</a></p>
+                </div>
+            </div>
+            
+        </div>
+        <!-- /row -->
+
+        
+
+        
+
+    </div>
+    <!-- /container -->
+</main>

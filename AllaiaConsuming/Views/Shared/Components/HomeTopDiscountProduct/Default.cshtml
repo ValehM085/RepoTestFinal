@@ -1,0 +1,24 @@
+﻿@model ProductVM
+
+
+<div class="featured lazy" style="background-image: url(@AdminUrl.MainUrl/images/featured_home.jpg)">
+	<div class="opacity-mask d-flex align-items-center" data-opacity-mask="rgba(0, 0, 0, 0.5)">
+		<div class="container margin_60">
+			<div class="row justify-content-center justify-content-md-start">
+				<div class="col-lg-6 wow" data-wow-offset="150">
+					<h3>@Model.Name</h3>
+					<p>@Model.Discount % Discount</p>
+					<div class="feat_text_block">
+						<div class="price_box">
+							<span class="new_price">$@(Model.Price - (Model.Price * Model.Discount / 100))</span>
+							<span class="old_price">$@Model.Price</span>
+							
+						</div>
+						<a class="btn_1" asp-controller="Product" asp-action="Index" asp-route-id="@Model.Id" role="button">Shop Now</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- /featured -->

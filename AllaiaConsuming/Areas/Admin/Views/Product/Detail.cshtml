@@ -1,0 +1,175 @@
+﻿@model ProductVM
+@section CustomCss{
+    <style>
+        .carousel-item img {
+            width: 400px;
+            height: 400px;
+            object-fit: cover;
+            margin: 0 auto;
+        }
+    </style>
+    <link href="~/admin/assets/libs/quill/quill.core.css" rel="stylesheet" type="text/css" />
+    <link href="~/admin/assets/libs/quill/quill.bubble.css" rel="stylesheet" type="text/css" />
+    <link href="~/admin/assets/libs/quill/quill.snow.css" rel="stylesheet" type="text/css" />
+}
+<div class="container mt-3">
+    <div class="row">
+        <div class="col-4">
+            <div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    @{
+                        string active = "";
+                    }
+                    @foreach (var image in Model.Images)
+                    {
+                        @if(image == Model.Images.FirstOrDefault())
+                        {
+                            active = "active";
+                        }
+                        else
+                        {
+                            active = "";
+                        }
+                        <div class="carousel-item @active">
+                            <img src="@AdminUrl.MainUrl/images/@image" class="d-block" alt="Image 1">
+                        </div>
+                    }
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </div>
+        <div class="col-8 d-flex">
+            <div class="card p-4 border-3">
+                <div>
+                    <label>Product SKU</label>
+                    <h4>@Model.SKU</h4>
+                </div>
+
+                <div>
+                    <label>Product Name</label>
+                    <h4>@Model.Name</h4>
+                </div>
+            </div>
+            
+            <div class="card p-4 border-3">
+                <div class="mx-4">
+                    <label>Category Name</label>
+                    <h4>@Model.CategoryName</h4>
+                </div>
+
+                <div class="mx-4">
+                    <label>SubCategory Name</label>
+                    <h4>@Model.SubCategoryName</h4>
+                </div>
+            </div>
+            
+            <div class="card p-4 border-3">
+                <div class="mx-4">
+                    <label>Brand Name</label>
+                    <h4>@Model.BrandName</h4>
+                </div>
+                <div class="mx-4">
+                    <label>Price</label>
+                    <h4>@Model.Price $</h4>
+                </div>
+
+            </div>
+
+            <div class="card p-4 border-3">
+                <div class="mx-4">
+                    <label>Discount Percent</label>
+                    <h4>@Model.Discount %</h4>
+                </div>
+
+                <div class="mx-4">
+                    <label>Final Price</label>
+                    <h4>@(Model.Price - (Model.Price * Model.Discount / 100)) $</h4>
+                </div>
+            </div>
+
+            
+            
+        </div>
+        <div class="col-12 mt-2">
+            <div class="card-body">
+
+                <ul class="nav nav-pills navtab-bg nav-justified">
+                    <li class="nav-item">
+                        <a href="#description" data-bs-toggle="tab" aria-expanded="false" class="nav-link">
+                            <span class="d-inline-block d-sm-none"><i class="mdi mdi-dedscription-variant"></i></span>
+                            <span class="d-none d-sm-inline-block">Description</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#sizes" data-bs-toggle="tab" aria-expanded="true" class="nav-link active">
+                            <span class="d-inline-block d-sm-none"><i class="mdi mdi-sizes"></i></span>
+                            <span class="d-none d-sm-inline-block">Sizes</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#tags" data-bs-toggle="tab" aria-expanded="false" class="nav-link">
+                            <span class="d-inline-block d-sm-none"><i class="mdi mdi-tags-variant"></i></span>
+                            <span class="d-none d-sm-inline-block">Tags</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#colors" data-bs-toggle="tab" aria-expanded="false" class="nav-link">
+                            <span class="d-inline-block d-sm-none"><i class="mdi mdi-tags-variant"></i></span>
+                            <span class="d-none d-sm-inline-block">Colors</span>
+                        </a>
+                    </li>
+                    
+                </ul>
+                <div class="tab-content">
+                    <div class="tab-pane" id="description">
+                        <div class="ql-editor">
+                            @Html.Raw(Model.Description);
+                        </div>
+                    </div>
+                    <div class="tab-pane show active" id="sizes">
+                       @foreach (var size in Model.Sizes)
+                        {
+                            <button type="button" class="btn btn-outline-primary rounded-pill waves-effect waves-light">@size.Value</button>
+                        }
+                    </div>
+                    <div class="tab-pane" id="tags">
+                        @foreach (var tag in Model.Tags)
+                        {
+                            <button type="button" class="btn btn-outline-primary rounded-pill waves-effect waves-light">#@tag.Name</button>
+                        }
+                    </div>
+                    <div class="tab-pane" id="colors">
+                        @foreach (var color in Model.Colors)
+                        {
+                            <button style="width: 30px; height: 30px; border-radius: 50%; border: none; background-color: @color.Code; cursor: pointer;"></button>
+                        }
+                    </div>
+                    
+                </div>
+            </div>
+
+        </div>
+        <div class="col-12 mt-2">
+            <div class="card">
+                <div class="card-body">
+                    <a class="header-title btn btn-warning text-center" asp-action="Index">Back</a>
+                </div>
+            </div>
+        </div>
+
+        
+                
+    </div>
+</div>
+
+
+@section CustomJs{
+    <script src="~/admin/assets/libs/quill/quill.min.js"></script>
+}

@@ -1,0 +1,20 @@
+﻿@using AllaiaConsuming.Areas.Admin.ViewModels
+@model IEnumerable<SettingVM>
+<ul>
+	@foreach (var setting in Model)
+	{
+		@if(setting.Key == "Location")
+		{
+			<li><i class="ti-home"></i>@setting.Value</li>
+		}
+		@if(setting.Key == "Contact")
+		{
+			<li><i class="ti-headphone"></i>@setting.Value</li>
+		}
+		@if (setting.Key == "Email")
+		{
+			<li><i class="ti-email"></i><a href="#0">@setting.Value</a></li>
+
+		}
+	}
+</ul>

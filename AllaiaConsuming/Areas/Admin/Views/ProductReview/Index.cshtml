@@ -1,0 +1,113 @@
+﻿@model IEnumerable<ProductReviewVM>
+
+@section CustomCss {
+    <link href="~/admin/assets/libs/datatables.net-bs5/css/dataTables.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/admin/assets/libs/datatables.net-responsive-bs5/css/responsive.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/admin/assets/libs/datatables.net-buttons-bs5/css/buttons.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/admin/assets/libs/datatables.net-select-bs5/css//select.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+}
+@section CustomJs {
+    <!-- third party js -->
+    <script src="~/admin/assets/libs/datatables.net/js/jquery.dataTables.min.js"></script>
+    <script src="~/admin/assets/libs/datatables.net-bs5/js/dataTables.bootstrap5.min.js"></script>
+    <script src="~/admin/assets/libs/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
+    <script src="~/admin/assets/libs/datatables.net-responsive-bs5/js/responsive.bootstrap5.min.js"></script>
+    <script src="~/admin/assets/libs/datatables.net-buttons/js/dataTables.buttons.min.js"></script>
+    <script src="~/admin/assets/libs/datatables.net-buttons-bs5/js/buttons.bootstrap5.min.js"></script>
+    <script src="~/admin/assets/libs/datatables.net-buttons/js/buttons.html5.min.js"></script>
+    <script src="~/admin/assets/libs/datatables.net-buttons/js/buttons.flash.min.js"></script>
+    <script src="~/admin/assets/libs/datatables.net-buttons/js/buttons.print.min.js"></script>
+    <script src="~/admin/assets/libs/datatables.net-keytable/js/dataTables.keyTable.min.js"></script>
+    <script src="~/admin/assets/libs/datatables.net-select/js/dataTables.select.min.js"></script>
+    <script src="~/admin/assets/libs/pdfmake/build/pdfmake.min.js"></script>
+    <script src="~/admin/assets/libs/pdfmake/build/vfs_fonts.js"></script>
+    @* <script src="~/admin/assets/js/color/color-index.js"></script> *@
+    <!-- third party js ends -->
+    <!-- Datatables js -->
+    <script src="assets/js/pages/datatables.js"></script>
+}
+
+<div class="px-3">
+
+    <!-- Start Content-->
+    <div class="container-fluid">
+
+        <!-- start page title -->
+        <div class="py-3 py-lg-4">
+            <div class="row">
+                <div class="col-lg-6">
+                    <h4 class="page-title mb-0">Product Reviews Requests</h4>
+                </div>
+                <div class="col-lg-6">
+                    <div class="d-none d-lg-block">
+                        <ol class="breadcrumb m-0 float-end">
+                            <li class="breadcrumb-item"><a href="javascript: void(0);">Product Reviews Requests</a></li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- end page title -->
+
+
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+
+
+                        <table id="state-saving-datatable" class="table activate-select dt-responsive nowrap w-100">
+                            <thead>
+                                <tr>
+                                    <th>Product Name</th>
+                                    <th>Full Name</th>
+                                    <th>Text</th>
+                                    <th>Star</th>
+                                    <th>Status</th>
+                                    <th>Published Date</th>
+                                    <th>Change Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                @foreach (var review in Model)
+                                {
+                                    <tr>
+                                        <td>@review.ProductName</td>
+                                        <td>@review.FullName</td>
+                                        <td>@review.Text</td>
+                                        <td>@review.Star</td>
+                                        <td>
+                                            @if (review.Confirm)
+                                            {
+                                                <span>Confirmed</span>
+                                            }else
+                                            {
+                                                <span>Declined</span>
+                                            }
+                                        </td>
+                                        <td>@review.CreatedDate</td>
+                                        <td>
+                                            @if (!review.Confirm)
+                                            {
+                                                <a class="btn btn-outline-success" asp-controller="ProductReview" asp-action="Confirm" asp-route-id="@review.Id">Change Confirm</a>
+                                            }else{
+                                                <a class="btn btn-outline-danger" asp-controller="ProductReview" asp-action="Decline" asp-route-id="@review.Id">Change Declined</a>
+
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+
+                    </div> <!-- end card body-->
+                </div> <!-- end card -->
+            </div><!-- end col-->
+        </div>
+        <!-- end row-->
+
+    </div> <!-- container -->
+
+</div>
+

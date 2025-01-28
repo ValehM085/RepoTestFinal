@@ -1,0 +1,265 @@
+﻿@model ProductEditVM
+
+@section CustomCss {
+    <link href="~/admin/assets/libs/quill/quill.core.css" rel="stylesheet" type="text/css" />
+    <link href="~/admin/assets/libs/quill/quill.bubble.css" rel="stylesheet" type="text/css" />
+    <link href="~/admin/assets/libs/quill/quill.snow.css" rel="stylesheet" type="text/css" />
+    <link href="~/admin/assets/libs/mohithg-switchery/switchery.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/admin/assets/libs/multiselect/css/multi-select.css" rel="stylesheet" type="text/css" />
+    <link href="~/admin/assets/libs/select2/css/select2.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/admin/assets/libs/selectize/css/selectize.bootstrap3.css" rel="stylesheet" type="text/css" />
+    <link href="~/admin/assets/libs/bootstrap-touchspin/jquery.bootstrap-touchspin.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/admin/assets/css/multiselect/multiselect.css" />
+    <link href="~/admin/assets/js/bootstrap-touchspin/jquery.bootstrap-touchspin.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/admin/assets/libs/dropzone/min/dropzone.min.css" rel="stylesheet" type="text/css" />
+}
+<!-- Start Page Content here -->
+<div class="px-3">
+    <!-- Start Content-->
+    <div class="container-fluid">
+        <!-- start page title -->
+        <div class="py-3 py-lg-4">
+            <div class="row">
+                <div class="col-lg-6">
+                    <h4 class="page-title mb-0">Product Edit</h4>
+                </div>
+                <div class="col-lg-6">
+                    <div class="d-none d-lg-block">
+                        <ol class="breadcrumb m-0 float-end">
+                            <li class="breadcrumb-item"><a href="javascript: void(0);">Product</a></li>
+                            <li class="breadcrumb-item active">Edit</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- end page title -->
+
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-4">
+                                <label for="productName" class="form-label">Product Name</label>
+                                <input type="text" class="form-control" id="productName" data-id="@Model.Id" value="@Model.Name">
+                            </div>
+                            <div class="col-4">
+                                <label for="category" class="form-label">Category Name</label>
+                                <select class="form-select" id="category">
+                                    <option selected>Choose Category</option>
+                                    @foreach (var category in Model.CategoriesList)
+                                    {
+                                        <option value="@category.Id">@category.Name</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-4">
+                                <label for="subCategory" class="form-label">SubCategory Name</label>
+                                <select class="form-select" id="subCategory">
+                                    <option selected>Choose SubCategory</option>
+                                </select>
+                            </div>
+
+                            <div class="col-12 mt-2">
+                                <label for="subCategory" class="form-label">Description</label>
+                                <div id="snow-editor" style="height: 300px;">
+                                    <div class="ql-editor">
+                                        @Html.Raw(Model.Description)
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 mt-2">
+                                <label for="brand" class="form-label">Brand Name</label>
+                                <select class="form-select" id="brand">
+                                    <option selected>Choose Brand</option>
+                                    @foreach (var brand in Model.BrandsList)
+                                    {
+                                        <option value="@brand.Id">@brand.Name</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-6 mt-2 size-list">
+                                <label class="form-label">Sizes</label>
+                                @foreach (var size in Model.SizesList)
+                                {
+                                    <div class="form-check">
+                                        <input class="form-check-input product-size-checkbox" type="checkbox" value="@size.Id" id="flexCheckDefault">
+                                        <label class="form-check-label" for="flexCheckDefault">
+                                            @size.Value
+                                        </label>
+                                    </div>
+                                }
+                            </div>
+
+                            <div class="col-6 mt-2">
+                                <label class="form-label">Tags</label>
+                                @foreach (var tag in Model.TagsList)
+                                {
+                                    <div class="form-check">
+                                        <input class="form-check-input product-tag-checkbox" type="checkbox" value="@tag.Id" id="flexCheckDefault">
+                                        <label class="form-check-label" for="flexCheckDefault">
+                                            @tag.Name
+                                        </label>
+                                    </div>
+                                }
+                            </div>
+                            <div class="col-6 mt-2 color-list">
+                                <label class="form-label">Colors</label>
+                                @foreach (var color in Model.ColorsList)
+                                {
+                                    <div class="form-check">
+                                        <input class="form-check-input product-color-checkbox" type="checkbox" value="@color.Id" id="flexCheckDefault">
+                                        <label class="form-check-label" for="flexCheckDefault">
+                                            <button style="width: 30px; height: 30px; border-radius: 50%; border: none; background-color: @color.Code; cursor: pointer;"></button>
+                                        </label>
+                                    </div>
+                                }
+                            </div>
+                            <div class="col-6 mt-2">
+                                <label class="form-label">Timely Discount</label><br />
+                                <label class="form-label">Date</label>
+                                <input class="form-control" type="date" name="date" id="product-date">
+                                <label class="form-label">Time</label>
+                                <input class="form-control" type="time" id="product-time" name="time">
+                            </div>
+                            <div class="col-12 mt-3">
+                                <div class="row">
+                                    <div class="col-6">
+                                        <label class="form-label">Price</label>
+                                        <input class="product-min-price" value="@Model.Price" name="price" data-bts-prefix="$" type="text" min="0">
+                                    </div>
+
+                                    <div class="col-6">
+                                        <label class="form-label">Discount</label>
+                                        <input class="product-min-discount" value="@Model.Discount" name="discount" type="text" data-bts-prefix="%" min="0">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12 mt-4">
+                                <label class="form-label">Add Images</label>
+                                <input type="file" multiple class="form-control" id="example-fileinput">
+                            </div>
+
+                            <div class="col-12 mt-4">
+                                <button class="product-edit-button btn btn-success">Edit Product</button>
+                            </div>
+                            <div class="col-12 mt-4">
+                                <a class="header-title btn btn-warning text-center" asp-action="Index">Back</a>
+                            </div>
+                            <div class="col-4 mt-4">
+                                <div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+                                    <div class="carousel-inner">
+                                        @{
+                                            string active = "";
+                                        }
+                                        @foreach (var image in Model.Images)
+                                        {
+                                            @if (image == Model.Images.FirstOrDefault())
+                                            {
+                                                active = "active";
+                                            }
+                                            else
+                                            {
+                                                active = "";
+                                            }
+                                            <div class="carousel-item @active position-relative">
+                                                <img src="@AdminUrl.MainUrl/images/@image" class="d-block w-100" alt="Image">
+                                                <button type="button" class="btn btn-danger position-absolute image-delete-btn top-0 end-0 m-2">
+                                                    Delete
+                                                </button>
+                                            </div>
+                                        }
+                                    </div>
+                                    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+                                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                        <span class="visually-hidden">Previous</span>
+                                    </button>
+                                    <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+                                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                        <span class="visually-hidden">Next</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div> <!-- end card -->
+                </div><!-- end col -->
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end row -->
+@section CustomJs {
+    <script src="~/admin/assets/libs/quill/quill.min.js"></script>
+    <script src="~/admin/assets/js/pages/form-quilljs.js"></script>
+    <script src="~/admin/assets/js/multiselect/multiselect.js"></script>
+    <script src="~/admin/assets/js/bootstrap-touchspin/jquery.bootstrap-touchspin.min.js"></script>
+    <script src="~/admin/assets/libs/dropzone/min/dropzone.min.js"></script>
+    <script src="~/admin/assets/js/pages/form-fileuploads.js"></script>
+    <script src="~/admin/assets/js/product/product-edit.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        $("input[name='price']").TouchSpin({
+            min: 0,
+            max: 10000,
+            step: 0.1,
+            decimals: 0,
+            boostat: 5,
+            maxboostedstep: 10
+        });
+        $("input[name='discount']").TouchSpin({
+            min: 0,
+            max: 100,
+            step: 0.1,
+            decimals: 2,
+            boostat: 5,
+            maxboostedstep: 10
+        });
+        const downButtons = document.querySelectorAll(".bootstrap-touchspin-down");
+        downButtons.forEach(downButton => {
+            downButton.addEventListener('click', function () {
+                const input = downButton.parentElement.nextElementSibling.nextElementSibling;
+
+                let value = parseFloat(input.value) || 0;
+
+                if (input.name === "discount") {
+                    if (value > 0) {
+                        value -= 0.10;
+                        value = parseFloat(value.toFixed(2));
+                        input.value = value.toFixed(2);
+                    }
+                } else {
+                    if (value > 0) {
+                        value -= 1;
+                        input.value = value;
+                    }
+                }
+            });
+        });
+
+        const upButtons = document.querySelectorAll(".bootstrap-touchspin-up");
+        upButtons.forEach(upButton => {
+            upButton.addEventListener('click', function () {
+                const input = upButton.parentElement.previousElementSibling;
+
+                let value = parseFloat(input.value) || 0;
+                const max = parseFloat(input.getAttribute('max')) || Infinity;
+
+                if (input.name === "discount") {
+                    if (value < max) {
+                        value += 0.10;
+                        value = parseFloat(value.toFixed(2));
+                        input.value = value.toFixed(2);
+                    }
+                } else {
+                    if (value < max) {
+                        value += 1;
+                        input.value = value;
+                    }
+                }
+            });
+        });
+    </script>
+}

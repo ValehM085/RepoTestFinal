@@ -1,0 +1,10 @@
+﻿@using AllaiaConsuming.Areas.Admin.ViewModels
+@model IEnumerable<SettingVM>
+@foreach (var item in Model)
+{
+    @if(item.Key == "Contact")
+    {
+        <a class="phone_top" href="tel://9438843343"><strong><span>Need Help?</span>@item.Value</strong></a>
+
+    }
+}

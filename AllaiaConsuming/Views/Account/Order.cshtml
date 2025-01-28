@@ -1,0 +1,82 @@
+﻿@model IEnumerable<OrderDetailVM>
+
+<main class="bg_gray">
+	<div class="container margin_30">
+		<div class="page_header">
+			<div class="breadcrumbs">
+				<ul>
+					<li><a href="#">Account</a></li>
+					<li><a href="#">Order</a></li>
+				</ul>
+			</div>
+			<h1>Order page</h1>
+		</div>
+		<!-- /page_header -->
+		<table class="table table-striped product-list mb-5">
+			<thead>
+				<tr>
+
+					<th>
+						Image
+					</th>
+					<th>
+						Product Name
+					</th>
+					<th>
+						Count
+					</th>
+
+					<th>
+						Price
+					</th>
+					<th>
+						Discount
+					</th>
+					<th>
+						Sub Total
+					</th>
+					<th>
+						Total
+					</th>
+				</tr>
+			</thead>
+			<tbody>
+				@foreach (var product in Model)
+				{
+					<tr>
+						<td>
+							<div class="thumb_product">
+								<img width="60" height="60" src="@AdminUrl.MainUrl/images/@product.Images.FirstOrDefault()" class="lazy loaded" alt="Image" data-was-processed="true">
+							</div>
+						</td>
+						<td>
+							<strong>@product.ProductName</strong>
+						</td>
+						<td>
+							<strong>@product.Count</strong>
+						</td>
+						<td>
+							<strong>$@product.Price</strong>
+						</td>
+						<td>
+							<strong>@product.Discount %</strong>
+						</td>
+						<td>
+							<strong>$@product.SubTotal</strong>
+						</td>
+						<td>
+							<strong>$@product.Total</strong>
+						</td>
+						
+					</tr>
+				}
+
+
+
+			</tbody>
+		</table>
+		<a asp-controller="Account" asp-action="Orders" class="btn bg-info">Back</a>
+
+	</div>
+	<!-- /container -->
+</main>
